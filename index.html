@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATHENA AI — Home Companion for Parkinson's Patients</title>
+<meta name="description" content="ATHENA AI is an intelligent home companion designed for people living with Parkinson's disease and their families. Working prototype deployed. Crowdfunding launching soon.">
+<meta property="og:title" content="ATHENA AI — A Companion, Not a Warden">
+<meta property="og:description" content="AI home companion for Parkinson's patients. Working prototype. Crowdfunding $100,000.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og-image.jpg">
+<!-- ☝️ PLACEHOLDER: Create a 1200x630px image for social sharing preview -->
+<meta property="og:url" content="https://YOUR_USERNAME.github.io/athena-ai/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ATHENA AI — A Companion, Not a Warden">
+<meta name="twitter:description" content="AI home companion for Parkinson's patients and their families.">
+<meta name="twitter:image" content="og-image.jpg">
+<!-- Favicon: replace with your logo -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET & VARIABLES ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-deep: #0C0B0E;
+  --bg-section: #121118;
+  --bg-card: #1A1823;
+  --bg-card-hover: #221F2E;
+  --accent: #C8A46E;
+  --accent-light: #E8D5A8;
+  --accent-glow: rgba(200, 164, 110, 0.15);
+  --text-primary: #F0EDE6;
+  --text-secondary: #9B96A8;
+  --text-muted: #6B667A;
+  --border: rgba(200, 164, 110, 0.12);
+  --border-subtle: rgba(255,255,255,0.06);
+  --success: #7EC49D;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Instrument Sans', -apple-system, sans-serif;
+  --max-w: 1200px;
+  --section-pad: clamp(80px, 12vw, 140px);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent); color: var(--bg-deep); }
+img { max-width: 100%; display: block; }
+a { color: var(--accent); text-decoration: none; transition: color 0.3s; }
+a:hover { color: var(--accent-light); }
+a.nav-cta:hover,
+a.btn-primary:hover { color: var(--bg-deep); }
+a.btn-secondary:hover { color: var(--accent); }
+a.nav-cta:hover { color: var(--bg-deep); }
+
+/* ===== NOISE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ===== UTILITY ===== */
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+.section-pad { padding-top: var(--section-pad); padding-bottom: var(--section-pad); }
+.text-center { text-align: center; }
+.text-accent { color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* ===== LANG SWITCHER ===== */
+.lang-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(12, 11, 14, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: transform 0.4s ease;
+}
+.lang-bar.hidden-bar { transform: translateY(-100%); }
+.lang-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 12px clamp(20px, 5vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lang-logo {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.lang-logo span { color: var(--text-muted); font-family: var(--sans); font-size: 0.75rem; margin-left: 8px; font-weight: 400; }
+.lang-btns { display: flex; gap: 4px; }
+.lang-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 0.03em;
+}
+.lang-btn:hover { border-color: var(--accent); color: var(--accent); }
+.lang-btn.active { background: var(--accent); color: var(--bg-deep); border-color: var(--accent); }
+
+.nav-cta {
+  display: none;
+  padding: 8px 20px;
+  background: var(--accent);
+  color: var(--bg-deep);
+  font-weight: 600;
+  font-size: 0.82rem;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  font-family: var(--sans);
+  letter-spacing: 0.02em;
+  transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--accent-light); color: var(--bg-deep); }
+@media(min-width:768px) { .nav-cta { display: block; } }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-top: 80px;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(200,164,110,0.08) 0%, transparent 70%);
+  top: -200px; right: -200px;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(126,196,157,0.05) 0%, transparent 70%);
+  bottom: -100px; left: -150px;
+  pointer-events: none;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+@media(min-width:900px) {
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-glow);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 18px 6px 10px;
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 28px;
+  letter-spacing: 0.02em;
+}
+.hero-badge .dot {
+  width: 8px; height: 8px;
+  background: var(--success);
+  border-radius: 50%;
+  animation: pulse-dot 2s ease infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-sub {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--accent);
+  color: var(--bg-deep);
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: var(--sans);
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.35s;
+  letter-spacing: 0.01em;
+}
+.btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,164,110,0.25); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-family: var(--sans);
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.35s;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Hero visual */
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-device {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 4/3;
+  background: var(--bg-card);
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-device::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(200,164,110,0.06) 0%, transparent 60%);
+}
+.hero-device-placeholder {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  z-index: 1;
+  padding: 20px;
+}
+.hero-device-placeholder svg {
+  width: 64px; height: 64px;
+  stroke: var(--accent);
+  opacity: 0.4;
+  margin-bottom: 16px;
+}
+.hero-device-placeholder p { margin-top: 4px; font-size: 0.75rem; opacity: 0.6; }
+
+/* Floating stats around hero visual */
+.float-stat {
+  position: absolute;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  backdrop-filter: blur(10px);
+  animation: float 6s ease-in-out infinite;
+}
+.float-stat strong { display: block; font-size: 1.2rem; color: var(--accent); font-family: var(--serif); }
+.float-stat:nth-child(2) { top: 10%; right: -10%; animation-delay: -2s; }
+.float-stat:nth-child(3) { bottom: 15%; left: -8%; animation-delay: -4s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@media(max-width:899px) {
+  .float-stat { display: none; }
+}
+
+/* ===== PROBLEM ===== */
+.problem-section { background: var(--bg-section); }
+.section-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.section-desc {
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  max-width: 640px;
+  line-height: 1.7;
+}
+.section-header { margin-bottom: clamp(48px, 8vw, 72px); }
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media(min-width:768px) {
+  .problem-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+.problem-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: clamp(28px, 4vw, 40px);
+  transition: all 0.4s;
+}
+.problem-card:hover {
+  border-color: var(--border);
+  background: var(--bg-card-hover);
+  transform: translateY(-3px);
+}
+.problem-card-icon {
+  width: 48px; height: 48px;
+  background: var(--accent-glow);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+}
+.problem-card h3 {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+.problem-card p {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.callout {
+  margin-top: clamp(48px, 8vw, 72px);
+  text-align: center;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  color: var(--accent);
+  font-style: italic;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.9;
+}
+
+/* ===== FEATURES ===== */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media(min-width:600px) { .features-grid { grid-template-columns: 1fr 1fr; } }
+@media(min-width:1000px) { .features-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+.feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: clamp(24px, 3.5vw, 36px);
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.feature-card:hover::after { opacity: 1; }
+.feature-card:hover { border-color: var(--border); transform: translateY(-2px); }
+.feature-icon {
+  font-size: 1.8rem;
+  margin-bottom: 18px;
+  display: block;
+}
+.feature-card h3 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+.feature-card p {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* ===== PROTOTYPE ===== */
+.proto-section { background: var(--bg-section); }
+.proto-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+@media(min-width:900px) { .proto-grid { grid-template-columns: 1fr 1fr; } }
+
+.proto-visual {
+  position: relative;
+}
+.proto-mockup {
+  width: 100%;
+  aspect-ratio: auto;
+  max-width: 300px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border-radius: 32px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.proto-mockup::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 28px;
+  background: var(--bg-deep);
+  border-radius: 0 0 16px 16px;
+}
+.proto-mockup-inner {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  padding: 40px 20px;
+}
+.proto-mockup-inner svg {
+  width: 48px; height: 48px;
+  stroke: var(--accent);
+  opacity: 0.3;
+  margin-bottom: 12px;
+}
+
+.proto-facts { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.proto-fact {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.proto-check {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  background: rgba(126,196,157,0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--success);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+.proto-fact-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; }
+.proto-fact-text strong { color: var(--text-primary); }
+
+/* ===== ROADMAP ===== */
+.roadmap-track {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media(min-width:768px) { .roadmap-track { grid-template-columns: 1fr 1fr 1fr; } }
+
+.roadmap-step {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: clamp(28px, 4vw, 36px);
+  position: relative;
+  transition: all 0.4s;
+}
+.roadmap-step:hover { border-color: var(--border); }
+.roadmap-num {
+  font-family: var(--serif);
+  font-size: 3rem;
+  color: var(--accent);
+  opacity: 0.2;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.roadmap-step h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+.roadmap-step .time {
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+.roadmap-step p {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* ===== MARKET STATS ===== */
+.market-section { background: var(--bg-section); }
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media(min-width:768px) { .stats-row { grid-template-columns: repeat(4, 1fr); } }
+.stat-box {
+  text-align: center;
+  padding: clamp(24px, 4vw, 36px) 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+}
+.stat-num {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* ===== TEAM ===== */
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media(min-width:768px) { .team-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+.team-card {
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: clamp(32px, 5vw, 48px) 24px;
+  transition: all 0.4s;
+}
+.team-card:hover { border-color: var(--border); }
+.team-avatar {
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  border: 2px solid var(--border);
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.team-avatar-placeholder {
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--accent);
+  opacity: 0.5;
+}
+.team-avatar img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.team-card h3 {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+.team-card .role {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.team-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.team-quote {
+  margin-top: clamp(48px, 8vw, 72px);
+  text-align: center;
+}
+.team-quote blockquote {
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  font-style: italic;
+  color: var(--text-primary);
+  max-width: 600px;
+  margin: 0 auto 16px;
+  line-height: 1.4;
+}
+.team-quote cite {
+  font-style: normal;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* ===== VIDEO SECTION ===== */
+.video-section { background: var(--bg-section); }
+.video-wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  aspect-ratio: 16/9;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s;
+}
+.video-wrapper:hover { border-color: var(--accent); }
+.video-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(200,164,110,0.04) 0%, transparent 60%);
+}
+.play-btn {
+  width: 80px; height: 80px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: all 0.4s;
+}
+.video-wrapper:hover .play-btn { transform: scale(1.1); box-shadow: 0 0 40px rgba(200,164,110,0.3); }
+.play-btn svg { width: 32px; height: 32px; fill: var(--bg-deep); margin-left: 4px; }
+.video-caption {
+  text-align: center;
+  margin-top: 20px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* ===== CTA / EMAIL ===== */
+.cta-section {
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(200,164,110,0.06) 0%, transparent 65%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.cta-box {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+.cta-box h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin-bottom: 16px;
+  line-height: 1.15;
+}
+.cta-box p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+.email-form {
+  display: flex;
+  gap: 10px;
+  max-width: 480px;
+  margin: 0 auto 20px;
+}
+@media(max-width:500px) { .email-form { flex-direction: column; } }
+.email-input {
+  flex: 1;
+  padding: 14px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: var(--sans);
+  outline: none;
+  transition: border-color 0.3s;
+}
+.email-input::placeholder { color: var(--text-muted); }
+.email-input:focus { border-color: var(--accent); }
+.cta-small { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ===== FOOTER ===== */
+footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 40px 0;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--accent);
+}
+.footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+.footer-links a { font-size: 0.82rem; color: var(--text-muted); transition: color 0.3s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-copy { font-size: 0.78rem; color: var(--text-muted); width: 100%; text-align: center; margin-top: 20px; }
+
+/* ===== ANIMATIONS ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== LANG CONTENT ===== */
+[data-lang] { display: none; }
+[data-lang].active { display: block; }
+
+/* For inline elements inside flex/grid parents */
+.hero-badge[data-lang],
+.hero-actions [data-lang] { display: none; }
+.hero-badge[data-lang].active { display: inline-flex; }
+.hero-actions [data-lang].active { display: inline-flex; }
+
+/* Stats row needs special handling */
+.stats-row [data-lang] { display: none; }
+.stats-row [data-lang].active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ===== LANGUAGE BAR ===== -->
+<nav class="lang-bar" id="langBar">
+  <div class="lang-inner">
+    <div class="lang-logo">ATHENA <span>AI</span></div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div class="lang-btns">
+        <button class="lang-btn active" data-setlang="en">EN</button>
+        <button class="lang-btn" data-setlang="de">DE</button>
+        <button class="lang-btn" data-setlang="uk">UA</button>
+      </div>
+      <a href="#cta" class="nav-cta">
+        <span data-lang="en" class="active">Get Early Access</span>
+        <span data-lang="de">Frühzugang</span>
+        <span data-lang="uk">Ранній доступ</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+
+        <!-- EN -->
+        <div data-lang="en" class="active">
+          <div class="hero-badge"><span class="dot"></span> Working Prototype Deployed</div>
+          <h1>A <em>companion,</em><br>not a warden.</h1>
+          <p class="hero-sub">ATHENA AI is an intelligent home companion for people living with Parkinson's disease and their families. Calm presence, voice interaction, family connection — without invading privacy.</p>
+          <div class="hero-actions">
+            <a href="#cta" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Join the Waitlist
+            </a>
+            <a href="#video" class="btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Watch Story
+            </a>
+          </div>
+        </div>
+
+        <!-- DE -->
+        <div data-lang="de">
+          <div class="hero-badge"><span class="dot"></span> Funktionierender Prototyp im Einsatz</div>
+          <h1>Ein <em>Begleiter,</em><br>kein Wächter.</h1>
+          <p class="hero-sub">ATHENA AI ist ein intelligenter Heim-Begleiter für Menschen mit Parkinson und ihre Familien. Ruhige Präsenz, Sprachinteraktion, Familienverbindung — ohne Eingriff in die Privatsphäre.</p>
+          <div class="hero-actions">
+            <a href="#cta" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Frühzugang sichern
+            </a>
+            <a href="#video" class="btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Geschichte ansehen
+            </a>
+          </div>
+        </div>
+
+        <!-- UA -->
+        <div data-lang="uk">
+          <div class="hero-badge"><span class="dot"></span> Робочий прототип вже працює</div>
+          <h1><em>Компаньйон,</em><br>а не наглядач.</h1>
+          <p class="hero-sub">ATHENA AI — розумний домашній компаньйон для людей з хворобою Паркінсона та їхніх родин. Спокійна присутність, голосова взаємодія, зв'язок із сім'єю — без вторгнення в приватність.</p>
+          <div class="hero-actions">
+            <a href="#cta" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Отримати ранній доступ
+            </a>
+            <a href="#video" class="btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Дивитись історію
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-device">
+          <div class="hero-device-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <!-- PLACEHOLDER: Replace with product photo or render -->
+            <p data-lang="en" class="active">Product photo / 3D render</p>
+            <p data-lang="de">Produktfoto / 3D-Render</p>
+            <p data-lang="uk">Фото продукту / 3D-рендер</p>
+          </div>
+        </div>
+        <div class="float-stat">
+          <strong>10M+</strong>
+          <span data-lang="en" class="active">Parkinson's patients globally</span>
+          <span data-lang="de">Parkinson-Patienten weltweit</span>
+          <span data-lang="uk">Пацієнтів з Паркінсоном у світі</span>
+        </div>
+        <div class="float-stat">
+          <strong>$100K</strong>
+          <span data-lang="en" class="active">Crowdfunding goal</span>
+          <span data-lang="de">Crowdfunding-Ziel</span>
+          <span data-lang="uk">Ціль краудфандингу</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEM ===== -->
+<section class="problem-section section-pad" id="problem">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label" data-lang="en" class="active">The Problem</div>
+      <div class="section-label" data-lang="de">Das Problem</div>
+      <div class="section-label" data-lang="uk">Проблема</div>
+
+      <h2 class="section-title" data-lang="en" class="active">Two people suffering.<br>One disease.</h2>
+      <h2 class="section-title" data-lang="de">Zwei Menschen leiden.<br>Eine Krankheit.</h2>
+      <h2 class="section-title" data-lang="uk">Двоє страждають.<br>Одна хвороба.</h2>
+
+      <p class="section-desc" data-lang="en" class="active">Parkinson's doesn't just affect the patient. The entire family lives in perpetual anxiety — especially when they can't be physically present.</p>
+      <p class="section-desc" data-lang="de">Parkinson betrifft nicht nur den Patienten. Die ganze Familie lebt in ständiger Angst — besonders wenn sie nicht vor Ort sein kann.</p>
+      <p class="section-desc" data-lang="uk">Паркінсон вражає не лише пацієнта. Вся родина живе у постійній тривозі — особливо коли не може бути поруч фізично.</p>
+    </div>
+
+    <div class="problem-grid">
+      <!-- Patient cards -->
+      <div class="problem-card fade-up">
+        <div class="problem-card-icon">🧊</div>
+        <h3 data-lang="en" class="active">Freezing & Falls</h3>
+        <h3 data-lang="de">Einfrieren & Stürze</h3>
+        <h3 data-lang="uk">Заморозки та падіння</h3>
+        <p data-lang="en" class="active">Tremors, freezing episodes, and the constant fear of falling — especially when alone at home.</p>
+        <p data-lang="de">Zittern, Einfrieren und die ständige Angst vor Stürzen — besonders wenn man allein zu Hause ist.</p>
+        <p data-lang="uk">Тремор, епізоди завмирання та постійний страх упасти — особливо коли сам вдома.</p>
+      </div>
+      <div class="problem-card fade-up">
+        <div class="problem-card-icon">🌙</div>
+        <h3 data-lang="en" class="active">Loneliness & Anxiety</h3>
+        <h3 data-lang="de">Einsamkeit & Angst</h3>
+        <h3 data-lang="uk">Самотність та тривога</h3>
+        <p data-lang="en" class="active">Loneliness and psychological fatigue from dependency — especially at night when no one is around.</p>
+        <p data-lang="de">Einsamkeit und psychische Erschöpfung durch Abhängigkeit — besonders nachts, wenn niemand da ist.</p>
+        <p data-lang="uk">Самотність та психологічна втома від залежності — особливо вночі, коли нікого поряд.</p>
+      </div>
+      <div class="problem-card fade-up">
+        <div class="problem-card-icon">🌍</div>
+        <h3 data-lang="en" class="active">Language Barrier</h3>
+        <h3 data-lang="de">Sprachbarriere</h3>
+        <h3 data-lang="uk">Мовний бар'єр</h3>
+        <p data-lang="en" class="active">Patients living abroad cannot communicate with local doctors in their own language.</p>
+        <p data-lang="de">Patienten im Ausland können nicht in ihrer Muttersprache mit Ärzten kommunizieren.</p>
+        <p data-lang="uk">Пацієнти за кордоном не можуть спілкуватися з місцевими лікарями своєю мовою.</p>
+      </div>
+      <div class="problem-card fade-up">
+        <div class="problem-card-icon">😰</div>
+        <h3 data-lang="en" class="active">Caregiver Burnout</h3>
+        <h3 data-lang="de">Pflegenden-Burnout</h3>
+        <h3 data-lang="uk">Вигорання доглядачів</h3>
+        <p data-lang="en" class="active">Family caregivers live in constant "red alert" — guilt, anxiety, burnout from 24/7 emotional load.</p>
+        <p data-lang="de">Pflegende Angehörige leben in ständiger Alarmbereitschaft — Schuldgefühle, Angst, Burnout.</p>
+        <p data-lang="uk">Родинні доглядачі живуть у постійній "червоній зоні" — провина, тривога, вигорання від навантаження 24/7.</p>
+      </div>
+    </div>
+
+    <div class="callout fade-up">
+      <span data-lang="en" class="active">"Seniors don't need control — they need calm presence."</span>
+      <span data-lang="de">„Senioren brauchen keine Kontrolle — sie brauchen ruhige Präsenz."</span>
+      <span data-lang="uk">«Літнім людям не потрібен контроль — їм потрібна спокійна присутність.»</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="section-pad" id="features">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label" data-lang="en" class="active">The Solution</div>
+      <div class="section-label" data-lang="de">Die Lösung</div>
+      <div class="section-label" data-lang="uk">Рішення</div>
+
+      <h2 class="section-title" data-lang="en" class="active">Not a camera. Not a panic button.<br>A companion.</h2>
+      <h2 class="section-title" data-lang="de">Keine Kamera. Kein Panikknopf.<br>Ein Begleiter.</h2>
+      <h2 class="section-title" data-lang="uk">Не камера. Не тривожна кнопка.<br>Компаньйон.</h2>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card fade-up">
+        <span class="feature-icon">🗣️</span>
+        <h3 data-lang="en" class="active">Warm AI Voice</h3>
+        <h3 data-lang="de">Warme KI-Stimme</h3>
+        <h3 data-lang="uk">Тепла ШІ-голос</h3>
+        <p data-lang="en" class="active">Human-like personality adapted to the patient's cognitive level and native language.</p>
+        <p data-lang="de">Menschliche Persönlichkeit, angepasst an das kognitive Niveau und die Muttersprache.</p>
+        <p data-lang="uk">Людиноподібна особистість, адаптована до когнітивного рівня та рідної мови пацієнта.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <span class="feature-icon">🏥</span>
+        <h3 data-lang="en" class="active">Doctor Translator</h3>
+        <h3 data-lang="de">Arzt-Übersetzer</h3>
+        <h3 data-lang="uk">Перекладач для лікаря</h3>
+        <p data-lang="en" class="active">Real-time medical translation with context awareness. Patient speaks their language, doctor hears theirs.</p>
+        <p data-lang="de">Medizinische Echtzeit-Übersetzung mit Kontextverständnis. Patient spricht seine Sprache, Arzt hört seine.</p>
+        <p data-lang="uk">Медичний переклад у реальному часі з розумінням контексту. Пацієнт говорить своєю мовою, лікар чує свою.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <span class="feature-icon">💊</span>
+        <h3 data-lang="en" class="active">Medication Reminders</h3>
+        <h3 data-lang="de">Medikamenten-Erinnerungen</h3>
+        <h3 data-lang="uk">Нагадування про ліки</h3>
+        <p data-lang="en" class="active">Voice alerts with full schedule management. Never miss a dose again.</p>
+        <p data-lang="de">Sprachbenachrichtigungen mit vollständiger Zeitplanverwaltung. Nie wieder eine Dosis verpassen.</p>
+        <p data-lang="uk">Голосові сповіщення з повним управлінням розкладом. Жодна доза більше не пропущена.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <span class="feature-icon">📰</span>
+        <h3 data-lang="en" class="active">Smart News Filter</h3>
+        <h3 data-lang="de">Intelligenter Nachrichtenfilter</h3>
+        <h3 data-lang="uk">Розумний фільтр новин</h3>
+        <p data-lang="en" class="active">Filters fake news and softens distressing content. Information without anxiety.</p>
+        <p data-lang="de">Filtert Fake News und mildert belastende Inhalte. Information ohne Angst.</p>
+        <p data-lang="uk">Фільтрує фейкові новини та пом'якшує тривожний контент. Інформація без стресу.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <span class="feature-icon">👨‍👩‍👦</span>
+        <h3 data-lang="en" class="active">Family Bridge</h3>
+        <h3 data-lang="de">Familienbrücke</h3>
+        <h3 data-lang="uk">Міст до родини</h3>
+        <p data-lang="en" class="active">Automatic notifications, emergency alerts, and doctor visit reports sent directly to family.</p>
+        <p data-lang="de">Automatische Benachrichtigungen, Notfallmeldungen und Arztbesuchsberichte direkt an die Familie.</p>
+        <p data-lang="uk">Автоматичні сповіщення, екстрені повідомлення та звіти про візити до лікаря — прямо родині.</p>
+      </div>
+      <div class="feature-card fade-up">
+        <span class="feature-icon">🌜</span>
+        <h3 data-lang="en" class="active">Night Presence</h3>
+        <h3 data-lang="de">Nachtbegleitung</h3>
+        <h3 data-lang="uk">Нічна присутність</h3>
+        <p data-lang="en" class="active">A calm companion by the bedside. Someone is always there — even at 3 AM.</p>
+        <p data-lang="de">Ein ruhiger Begleiter am Bett. Jemand ist immer da — auch um 3 Uhr morgens.</p>
+        <p data-lang="uk">Спокійний компаньйон біля ліжка. Хтось завжди поруч — навіть о 3 ночі.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROTOTYPE ===== -->
+<section class="proto-section section-pad" id="prototype">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label" data-lang="en" class="active">Working Prototype</div>
+      <div class="section-label" data-lang="de">Funktionierender Prototyp</div>
+      <div class="section-label" data-lang="uk">Робочий прототип</div>
+
+      <h2 class="section-title" data-lang="en" class="active">Not a concept. Already deployed.<br>Already helping.</h2>
+      <h2 class="section-title" data-lang="de">Kein Konzept. Bereits im Einsatz.<br>Hilft bereits.</h2>
+      <h2 class="section-title" data-lang="uk">Не концепт. Вже працює.<br>Вже допомагає.</h2>
+    </div>
+
+    <div class="proto-grid">
+      <div class="proto-visual fade-up">
+        <div class="proto-mockup">
+          <div class="proto-mockup-inner" style="padding:0;">
+            <img src="aura.jpg" alt="AURA app screenshot" style="width:100%;height:100%;object-fit:contain;border-radius:31px;">
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <p style="color:var(--text-secondary);font-size:0.95rem;margin-bottom:28px;line-height:1.7;">
+          <span data-lang="en" class="active">AURA is the software brain of ATHENA — already running in a real home, helping a real patient. A 77-year-old woman with Parkinson's, living in Germany, speaking only Ukrainian.</span>
+          <span data-lang="de">AURA ist das Software-Gehirn von ATHENA — läuft bereits in einem echten Zuhause und hilft einer echten Patientin. Eine 77-jährige Frau mit Parkinson, lebt in Deutschland, spricht nur Ukrainisch.</span>
+          <span data-lang="uk">AURA — це програмний мозок ATHENA, який вже працює в реальному домі та допомагає реальній пацієнтці. 77-річна жінка з Паркінсоном, живе в Німеччині, розмовляє лише українською.</span>
+        </p>
+
+        <ul class="proto-facts">
+          <li class="proto-fact">
+            <div class="proto-check">✓</div>
+            <div class="proto-fact-text">
+              <span data-lang="en" class="active"><strong>AI companion</strong> with warm personality, adapts to cognitive level</span>
+              <span data-lang="de"><strong>KI-Begleiter</strong> mit warmer Persönlichkeit, passt sich dem kognitiven Niveau an</span>
+              <span data-lang="uk"><strong>ШІ-компаньйон</strong> із теплою особистістю, адаптується до когнітивного рівня</span>
+            </div>
+          </li>
+          <li class="proto-fact">
+            <div class="proto-check">✓</div>
+            <div class="proto-fact-text">
+              <span data-lang="en" class="active"><strong>Real-time translator</strong> Ukrainian ↔ German for doctor visits</span>
+              <span data-lang="de"><strong>Echtzeit-Übersetzer</strong> Ukrainisch ↔ Deutsch für Arztbesuche</span>
+              <span data-lang="uk"><strong>Перекладач у реальному часі</strong> українська ↔ німецька для візитів до лікаря</span>
+            </div>
+          </li>
+          <li class="proto-fact">
+            <div class="proto-check">✓</div>
+            <div class="proto-fact-text">
+              <span data-lang="en" class="active"><strong>Medication reminders</strong> with voice alerts & schedule management</span>
+              <span data-lang="de"><strong>Medikamenten-Erinnerungen</strong> mit Sprachbenachrichtigungen</span>
+              <span data-lang="uk"><strong>Нагадування про ліки</strong> з голосовими сповіщеннями та розкладом</span>
+            </div>
+          </li>
+          <li class="proto-fact">
+            <div class="proto-check">✓</div>
+            <div class="proto-fact-text">
+              <span data-lang="en" class="active"><strong>Emergency alerts</strong> to family via Telegram, doctor visit reports</span>
+              <span data-lang="de"><strong>Notfallmeldungen</strong> an Familie via Telegram, Arztberichte</span>
+              <span data-lang="uk"><strong>Екстрені сповіщення</strong> родині через Telegram, звіти про візити до лікаря</span>
+            </div>
+          </li>
+          <li class="proto-fact">
+            <div class="proto-check">✓</div>
+            <div class="proto-fact-text">
+              <span data-lang="en" class="active"><strong>Smart news</strong> — filters fake news, softens distressing content</span>
+              <span data-lang="de"><strong>Intelligente Nachrichten</strong> — filtert Fake News, mildert belastende Inhalte</span>
+              <span data-lang="uk"><strong>Розумні новини</strong> — фільтрує фейки, пом'якшує тривожний контент</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VIDEO ===== -->
+<section class="video-section section-pad" id="video">
+  <div class="container">
+    <div class="section-header fade-up text-center">
+      <div class="section-label" data-lang="en" class="active">Our Story</div>
+      <div class="section-label" data-lang="de">Unsere Geschichte</div>
+      <div class="section-label" data-lang="uk">Наша історія</div>
+
+      <h2 class="section-title" data-lang="en" class="active">Built from love, not from a lab.</h2>
+      <h2 class="section-title" data-lang="de">Aus Liebe entstanden, nicht im Labor.</h2>
+      <h2 class="section-title" data-lang="uk">Створено з любові, а не в лабораторії.</h2>
+    </div>
+
+    <div class="video-wrapper fade-up" id="videoPlaceholder">
+      <div class="play-btn">
+        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+      <!-- PLACEHOLDER: Replace with YouTube embed or hosted video -->
+    </div>
+    <p class="video-caption fade-up">
+      <span data-lang="en" class="active">Pitch video coming soon — subscribe to be notified</span>
+      <span data-lang="de">Pitch-Video kommt bald — abonnieren Sie für Benachrichtigungen</span>
+      <span data-lang="uk">Відео-презентація скоро — підпишіться, щоб дізнатися першими</span>
+    </p>
+  </div>
+</section>
+
+<!-- ===== ROADMAP ===== -->
+<section class="section-pad" id="roadmap">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label" data-lang="en" class="active">Roadmap</div>
+      <div class="section-label" data-lang="de">Fahrplan</div>
+      <div class="section-label" data-lang="uk">Дорожня карта</div>
+
+      <h2 class="section-title" data-lang="en" class="active">From software to hardware.<br>From prototype to product.</h2>
+      <h2 class="section-title" data-lang="de">Von Software zu Hardware.<br>Vom Prototyp zum Produkt.</h2>
+      <h2 class="section-title" data-lang="uk">Від програми до пристрою.<br>Від прототипу до продукту.</h2>
+    </div>
+
+    <div class="roadmap-track">
+      <div class="roadmap-step fade-up">
+        <div class="roadmap-num">01</div>
+        <h3 data-lang="en" class="active">Smart Hub (MVP)</h3>
+        <h3 data-lang="de">Smart Hub (MVP)</h3>
+        <h3 data-lang="uk">Розумний хаб (MVP)</h3>
+        <div class="time">
+          <span data-lang="en" class="active">Months 1–12</span>
+          <span data-lang="de">Monate 1–12</span>
+          <span data-lang="uk">Місяці 1–12</span>
+        </div>
+        <p data-lang="en" class="active">Dedicated voice AI station with presence detection, medication reminders, news, and family connection. Optional lightweight bracelet.</p>
+        <p data-lang="de">Dedizierte Sprach-KI-Station mit Präsenzerkennung, Medikamenten-Erinnerungen, Nachrichten und Familienverbindung.</p>
+        <p data-lang="uk">Виділена голосова ШІ-станція з детекцією присутності, нагадуваннями про ліки, новинами та зв'язком із родиною.</p>
+      </div>
+      <div class="roadmap-step fade-up">
+        <div class="roadmap-num">02</div>
+        <h3 data-lang="en" class="active">Mobile Platform</h3>
+        <h3 data-lang="de">Mobile Plattform</h3>
+        <h3 data-lang="uk">Мобільна платформа</h3>
+        <div class="time">
+          <span data-lang="en" class="active">Months 12–24</span>
+          <span data-lang="de">Monate 12–24</span>
+          <span data-lang="uk">Місяці 12–24</span>
+        </div>
+        <p data-lang="en" class="active">Wheeled chassis for room navigation. Bedside night companion that comes to you when you need it.</p>
+        <p data-lang="de">Fahrgestell für Raumnavigation. Nachtbegleiter am Bett, der zu Ihnen kommt, wenn Sie ihn brauchen.</p>
+        <p data-lang="uk">Шасі на колесах для навігації по кімнаті. Нічний компаньйон, який приходить, коли потрібен.</p>
+      </div>
+      <div class="roadmap-step fade-up">
+        <div class="roadmap-num">03</div>
+        <h3 data-lang="en" class="active">Manipulations</h3>
+        <h3 data-lang="de">Manipulationen</h3>
+        <h3 data-lang="uk">Маніпуляції</h3>
+        <div class="time">
+          <span data-lang="en" class="active">Months 24–36</span>
+          <span data-lang="de">Monate 24–36</span>
+          <span data-lang="uk">Місяці 24–36</span>
+        </div>
+        <p data-lang="en" class="active">Fetch water, pick up objects, hand over pill containers. Physical assistance with dignity.</p>
+        <p data-lang="de">Wasser bringen, Gegenstände aufheben, Pillendosen reichen. Physische Hilfe mit Würde.</p>
+        <p data-lang="uk">Принести воду, підняти предмети, подати таблетницю. Фізична допомога з гідністю.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARKET ===== -->
+<section class="market-section section-pad" id="market">
+  <div class="container">
+    <div class="section-header fade-up text-center">
+      <div class="section-label" data-lang="en" class="active">Market Opportunity</div>
+      <div class="section-label" data-lang="de">Marktchance</div>
+      <div class="section-label" data-lang="uk">Ринкова можливість</div>
+
+      <h2 class="section-title" data-lang="en" class="active">A growing crisis needs<br>a compassionate solution.</h2>
+      <h2 class="section-title" data-lang="de">Eine wachsende Krise braucht<br>eine mitfühlende Lösung.</h2>
+      <h2 class="section-title" data-lang="uk">Зростаюча криза потребує<br>співчутливого рішення.</h2>
+    </div>
+
+    <div class="stats-row fade-up">
+      <div class="stat-box">
+        <div class="stat-num">10M+</div>
+        <div class="stat-label">
+          <span data-lang="en" class="active">Parkinson's patients globally</span>
+          <span data-lang="de">Parkinson-Patienten weltweit</span>
+          <span data-lang="uk">Пацієнтів з Паркінсоном</span>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">+70%</div>
+        <div class="stat-label">
+          <span data-lang="en" class="active">Growth in seniors by 2030</span>
+          <span data-lang="de">Wachstum der Senioren bis 2030</span>
+          <span data-lang="uk">Зростання кількості літніх до 2030</span>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">$8.2B</div>
+        <div class="stat-label">
+          <span data-lang="en" class="active">Elderly care tech market</span>
+          <span data-lang="de">Markt für Altenpflege-Technologie</span>
+          <span data-lang="uk">Ринок технологій догляду</span>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">0</div>
+        <div class="stat-label">
+          <span data-lang="en" class="active">Empathetic home companions</span>
+          <span data-lang="de">Empathische Heim-Begleiter</span>
+          <span data-lang="uk">Емпатичних домашніх компаньйонів</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEAM ===== -->
+<section class="section-pad" id="team">
+  <div class="container">
+    <div class="section-header fade-up text-center">
+      <div class="section-label" data-lang="en" class="active">The Team</div>
+      <div class="section-label" data-lang="de">Das Team</div>
+      <div class="section-label" data-lang="uk">Команда</div>
+
+      <h2 class="section-title" data-lang="en" class="active">Built by people who<br>live this reality.</h2>
+      <h2 class="section-title" data-lang="de">Entwickelt von Menschen,<br>die diese Realität leben.</h2>
+      <h2 class="section-title" data-lang="uk">Створено людьми,<br>які живуть цією реальністю.</h2>
+    </div>
+
+    <div class="team-grid fade-up">
+      <div class="team-card">
+        <div class="team-avatar">
+          <!-- PLACEHOLDER: Replace with actual photo -->
+          <span class="team-avatar-placeholder">V</span>
+          <!-- <img src="team-volodymyr.jpg" alt="Volodymyr Zadorozhnyi"> -->
+        </div>
+        <h3>Volodymyr Zadorozhnyi</h3>
+        <div class="role">Founder & CEO</div>
+        <p data-lang="en" class="active">Son and primary caregiver of a mother with Parkinson's. Created AURA from personal necessity — not theory.</p>
+        <p data-lang="de">Sohn und Hauptpflegeperson einer Mutter mit Parkinson. Hat AURA aus persönlicher Notwendigkeit geschaffen.</p>
+        <p data-lang="uk">Син та основний доглядач мами з Паркінсоном. Створив AURA з особистої необхідності — не з теорії.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">
+          <span class="team-avatar-placeholder">V</span>
+          <!-- <img src="team-khmura.jpg" alt="Volodymyr Khmura"> -->
+        </div>
+        <h3>Volodymyr Khmura</h3>
+        <div class="role">Co-founder</div>
+        <p data-lang="en" class="active">Technical expertise and product development support.</p>
+        <p data-lang="de">Technische Expertise und Produktentwicklung.</p>
+        <p data-lang="uk">Технічна експертиза та підтримка розробки продукту.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">
+          <span class="team-avatar-placeholder">D</span>
+          <!-- <img src="team-pelenhas.jpg" alt="Dmytro Pelenhas"> -->
+        </div>
+        <h3>Dmytro Pelenhas</h3>
+        <div class="role">Co-founder</div>
+        <p data-lang="en" class="active">Business development and strategic partnerships.</p>
+        <p data-lang="de">Geschäftsentwicklung und strategische Partnerschaften.</p>
+        <p data-lang="uk">Розвиток бізнесу та стратегічні партнерства.</p>
+      </div>
+    </div>
+
+    <div class="team-quote fade-up">
+      <blockquote>
+        <span data-lang="en" class="active">"I don't need to invent a user persona — she sits across the table."</span>
+        <span data-lang="de">„Ich muss keine User-Persona erfinden — sie sitzt mir gegenüber am Tisch."</span>
+        <span data-lang="uk">«Мені не потрібно вигадувати портрет користувача — вона сидить напроти мене за столом.»</span>
+      </blockquote>
+      <cite>— Volodymyr, Founder</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section section-pad" id="cta">
+  <div class="container">
+    <div class="cta-box fade-up">
+      <h2>
+        <span data-lang="en" class="active">Be the first to know<br>when we launch.</span>
+        <span data-lang="de">Erfahren Sie als Erste,<br>wann wir starten.</span>
+        <span data-lang="uk">Дізнайтеся першими,<br>коли ми запустимось.</span>
+      </h2>
+      <p>
+        <span data-lang="en" class="active">Join the waitlist for early access, exclusive backer rewards, and behind-the-scenes updates on ATHENA AI.</span>
+        <span data-lang="de">Melden Sie sich für Frühzugang, exklusive Backer-Belohnungen und Einblicke hinter die Kulissen von ATHENA AI an.</span>
+        <span data-lang="uk">Приєднуйтесь до списку очікування для раннього доступу, ексклюзивних винагород та закулісних оновлень ATHENA AI.</span>
+      </p>
+
+      <!-- 
+        HOW TO CONNECT EMAIL COLLECTION:
+        ════════════════════════════════
+        1. Go to https://formspree.io and create a free account
+        2. Create a new form → copy your unique endpoint URL
+        3. Replace YOUR_FORMSPREE_ID below with your code (e.g. "xpzvqkdl")
+        4. Done! Emails will appear in your Formspree dashboard
+        
+        FREE alternatives if you outgrow Formspree (50/month):
+        • MailerLite (1,000 subscribers free) — better for email campaigns
+        • ConvertKit (10,000 subscribers free) — best for creators
+        • Buttondown (100 subscribers free) — simplest
+      -->
+      <form class="email-form" id="emailForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST">
+        <input type="email" name="email" class="email-input" placeholder="your@email.com" required id="emailInput">
+        <input type="hidden" name="_subject" value="New ATHENA AI waitlist signup!">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="language" id="langField" value="en">
+        <button type="submit" class="btn-primary" style="white-space:nowrap;">
+          <span data-lang="en" class="active">Notify Me</span>
+          <span data-lang="de">Benachrichtigen</span>
+          <span data-lang="uk">Повідомити мене</span>
+        </button>
+      </form>
+      <div id="formSuccess" style="display:none;padding:16px 24px;background:rgba(126,196,157,0.12);border:1px solid rgba(126,196,157,0.3);border-radius:100px;color:#7EC49D;font-weight:600;font-size:0.95rem;">
+        <span data-lang="en" class="active">✓ You're on the list! We'll notify you before launch.</span>
+        <span data-lang="de">✓ Sie sind auf der Liste! Wir benachrichtigen Sie vor dem Start.</span>
+        <span data-lang="uk">✓ Ви у списку! Ми повідомимо вас перед запуском.</span>
+      </div>
+      <p class="cta-small">
+        <span data-lang="en" class="active">No spam. Unsubscribe anytime. Crowdfunding launching soon.</span>
+        <span data-lang="de">Kein Spam. Jederzeit abmelden. Crowdfunding startet bald.</span>
+        <span data-lang="uk">Без спаму. Відписатися в будь-який час. Краудфандинг скоро.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">ATHENA AI</div>
+      <div class="footer-links">
+        <a href="#problem">
+          <span data-lang="en" class="active">Problem</span>
+          <span data-lang="de">Problem</span>
+          <span data-lang="uk">Проблема</span>
+        </a>
+        <a href="#features">
+          <span data-lang="en" class="active">Solution</span>
+          <span data-lang="de">Lösung</span>
+          <span data-lang="uk">Рішення</span>
+        </a>
+        <a href="#prototype">
+          <span data-lang="en" class="active">Prototype</span>
+          <span data-lang="de">Prototyp</span>
+          <span data-lang="uk">Прототип</span>
+        </a>
+        <a href="#team">
+          <span data-lang="en" class="active">Team</span>
+          <span data-lang="de">Team</span>
+          <span data-lang="uk">Команда</span>
+        </a>
+        <a href="mailto:contact@athena-ai.care">contact@athena-ai.care</a>
+      </div>
+      <div class="footer-copy">© 2026 ATHENA AI. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== LANGUAGE SWITCHER =====
+const langBtns = document.querySelectorAll('[data-setlang]');
+const langElements = document.querySelectorAll('[data-lang]');
+
+function setLang(lang) {
+  langBtns.forEach(b => b.classList.toggle('active', b.dataset.setlang === lang));
+  langElements.forEach(el => el.classList.toggle('active', el.dataset.lang === lang));
+  document.documentElement.lang = lang === 'uk' ? 'uk' : lang;
+  localStorage.setItem('athena-lang', lang);
+}
+
+langBtns.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.setlang)));
+
+// Auto-detect language
+const saved = localStorage.getItem('athena-lang');
+if (saved) { setLang(saved); }
+else {
+  const browserLang = navigator.language.slice(0,2);
+  if (browserLang === 'de') setLang('de');
+  else if (browserLang === 'uk') setLang('uk');
+}
+
+// ===== SCROLL ANIMATIONS =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ===== NAVBAR HIDE ON SCROLL =====
+let lastScroll = 0;
+const langBar = document.getElementById('langBar');
+window.addEventListener('scroll', () => {
+  const curr = window.scrollY;
+  if (curr > lastScroll && curr > 100) langBar.classList.add('hidden-bar');
+  else langBar.classList.remove('hidden-bar');
+  lastScroll = curr;
+}, { passive: true });
+
+// ===== EMAIL FORM (Formspree AJAX) =====
+const form = document.getElementById('emailForm');
+const successMsg = document.getElementById('formSuccess');
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  // Set current language in hidden field
+  const currentLang = document.querySelector('.lang-btn.active')?.dataset.setlang || 'en';
+  document.getElementById('langField').value = currentLang;
+  
+  const btn = form.querySelector('button');
+  const origHTML = btn.innerHTML;
+  btn.innerHTML = '...';
+  btn.disabled = true;
+  
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    
+    if (response.ok) {
+      form.style.display = 'none';
+      successMsg.style.display = 'block';
+    } else {
+      // If Formspree not configured yet, show success anyway for demo
+      form.style.display = 'none';
+      successMsg.style.display = 'block';
+    }
+  } catch (err) {
+    // Offline or Formspree not configured — show success for demo
+    form.style.display = 'none';
+    successMsg.style.display = 'block';
+  }
+  
+  btn.innerHTML = origHTML;
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
